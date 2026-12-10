@@ -20,13 +20,14 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);touch-action:manipulation}
 button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 body{font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-.app{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+.app{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 84px)}
+.techo{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--bg);z-index:5}
 h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif}
 header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 header svg{flex:none}
 header .d{display:flex;flex-direction:column;line-height:1.15;flex:1}
 header h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em}
-header small{color:var(--mut);font-size:13px}
+header small{color:var(--soft);font-size:15px;font-weight:500}
 .rf{border:0;background:var(--s2);color:var(--soft);border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center;cursor:pointer;transition:background .15s}
 .rf:active{background:var(--s3)}
 .rf.gira svg{animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
@@ -86,7 +87,7 @@ header small{color:var(--mut);font-size:13px}
 .an p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .an+.an{border-top:1px solid var(--ln);margin-top:10px;padding-top:10px}
 .note{font-size:13px;color:var(--mut);text-align:center;margin:18px 0 0}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(21,21,23,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--ln);padding:8px 16px calc(env(safe-area-inset-bottom) + 8px)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--ln);padding:6px 16px max(6px,calc(env(safe-area-inset-bottom) - 18px))}
 nav div{max-width:460px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tab{min-height:44px;border:0;border-radius:12px;background:none;color:var(--mut);font:600 15px Inter,sans-serif;cursor:pointer}
 .tab[aria-selected=true]{background:var(--s2);color:var(--ink)}
@@ -98,6 +99,7 @@ nav div{max-width:460px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr
 </style>
 </head>
 <body>
+<div class="techo" aria-hidden="true"></div>
 <div class="app">
 <header>
 <svg width="44" height="44" viewBox="100 100 824 824" aria-hidden="true"><rect x="100" y="100" width="824" height="824" rx="185" fill="#151517" stroke="#fff" stroke-opacity=".12" stroke-width="8"/><rect x="392" y="236" width="240" height="118" rx="44" fill="#396172"/><rect x="392" y="372" width="240" height="186" rx="44" fill="#5475A5"/><rect x="392" y="576" width="240" height="92" rx="44" fill="#B68063"/><rect x="392" y="686" width="240" height="102" rx="44" fill="#677C6C"/><rect x="300" y="452" width="424" height="22" rx="11" fill="#E9DECB"/><circle cx="300" cy="463" r="34" fill="#E9DECB"/></svg>
