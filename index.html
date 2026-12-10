@@ -10,6 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#151517">
 <meta name="robots" content="noindex">
+<meta name="ritmo-version" content="4">
+<meta http-equiv="Cache-Control" content="no-cache">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,6 +167,10 @@ function leerHash(h){const p=new URLSearchParams(String(h).replace(/^.*#/,""));r
 let cfg=leerHash(location.hash)||LS.get("ritmo-cfg");
 if(leerHash(location.hash))LS.set("ritmo-cfg",cfg);
 const demo=location.hash==="#demo";
+const VER=4;
+// Si hay una versión nueva publicada, recarga sin caché (conserva el #k=… de la conexión).
+async function nuevaVersion(){try{const t=await (await fetch("./?nv="+Date.now(),{cache:"no-store"})).text();const m=t.match(/ritmo-version" content="(\d+)/);
+ if(m&&+m[1]>VER){location.replace(location.pathname+"?v="+m[1]+location.hash);return true}}catch(e){}return false}
 
 async function descifrar(b64,k){
  const raw=Uint8Array.from(atob(k.replace(/-/g,"+").replace(/_/g,"/")+"==".slice(0,(4-k.length%4)%4)),c=>c.charCodeAt(0));
@@ -241,7 +247,7 @@ function pintar(){
  const an=D?.anuncios||[];
  $("anu").innerHTML=an.length?`<h2 class="sec" style="margin-top:22px">Anuncios de Canvas</h2><div class="card">${an.map(a=>`<div class="an"><b>${esc(a.ramo)} · ${esc(a.titulo)}</b><p>${esc(a.resumen)}</p></div>`).join("")}</div>`:"";
  const g=D?.generado?new Date(D.generado):null;
- $("nota").textContent=demo?"Datos de ejemplo.":g?`Tu Mac actualizó esto ${mismoDia(g,ahora)?"hoy a las "+hm(g):cuando(g).toLowerCase()+" a las "+hm(g)}.`:"";
+ $("nota").textContent=(demo?"Datos de ejemplo.":g?`Tu Mac actualizó esto ${mismoDia(g,ahora)?"hoy a las "+hm(g):cuando(g).toLowerCase()+" a las "+hm(g)}.`:"")+" · Ritmo v"+VER;
  pintarClima(conHora);
 }
 function fila(e){const tag=e.tipo==="prueba"?"Prueba":e.tipo==="entrega"?"Entrega":e.tipo==="tarea"?"Tarea":esc(e.cal);
@@ -300,6 +306,7 @@ function demoDatos(){
 
 function estado(t,err){const e=$("est");e.textContent=t;e.classList.toggle("err",!!err)}
 async function cargar(){
+ if(await nuevaVersion())return;
  if($("rf").classList.contains("gira"))return;
  $("rf").classList.add("gira");estado("Actualizando…");let ok=true;
  if(demo){D=demoDatos()}
